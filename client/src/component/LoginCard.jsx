@@ -1,8 +1,8 @@
-import React from "react";
+import { useState } from "react";
 
 export function LoginCard({ onLogin, loading }) {
-  const [username, setUsername] = React.useState("candidate");
-  const [password, setPassword] = React.useState("test123");
+  const [username, setUsername] = useState("candidate");
+  const [password, setPassword] = useState("test123");
 
   return (
     <div className="card">

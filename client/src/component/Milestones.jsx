@@ -1,13 +1,13 @@
-import React from "react";
+import { useEffect, useState } from "react";
 import { api } from "../api";
 
 export function Milestones({ jobId, setBanner }) {
-  const [items, setItems] = React.useState([]);
-  const [loading, setLoading] = React.useState(false);
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   // Track per-row edit state (drafts)
-  const [editingId, setEditingId] = React.useState(null);
-  const [draft, setDraft] = React.useState(null);
+  const [editingId, setEditingId] = useState(null);
+  const [draft, setDraft] = useState(null);
 
   async function load() {
     setLoading(true);
@@ -22,7 +22,7 @@ export function Milestones({ jobId, setBanner }) {
     }
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setEditingId(null);
     setDraft(null);
     load();

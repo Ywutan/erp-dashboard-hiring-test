@@ -1,15 +1,15 @@
-import React from "react";
+import { useEffect, useState } from "react";
 import { api } from "../api";
 import { Milestones } from "./Milestones";
 
 export function Dashboard({ setBanner }) {
-  const [search, setSearch] = React.useState("");
-  const [jobs, setJobs] = React.useState([]);
-  const [selectedJobId, setSelectedJobId] = React.useState(null);
-  const [loadingJobs, setLoadingJobs] = React.useState(false);
+  const [search, setSearch] = useState("");
+  const [jobs, setJobs] = useState([]);
+  const [selectedJobId, setSelectedJobId] = useState(null);
+  const [loadingJobs, setLoadingJobs] = useState(false);
 
   // Debounced jobs search
-  React.useEffect(() => {
+  useEffect(() => {
     const t = setTimeout(async () => {
       setLoadingJobs(true);
       try {

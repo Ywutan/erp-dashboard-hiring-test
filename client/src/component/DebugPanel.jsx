@@ -1,11 +1,11 @@
-import React from "react";
+import { useEffect, useState } from "react";
 import { getLastDebug, subscribeDebug } from "../api.js";
 
 export default function DebugPanel() {
-  const [open, setOpen] = React.useState(false);
-  const [dbg, setDbg] = React.useState(getLastDebug());
+  const [open, setOpen] = useState(false);
+  const [dbg, setDbg] = useState(getLastDebug());
 
-  React.useEffect(() => subscribeDebug(setDbg), []);
+  useEffect(() => subscribeDebug(setDbg), []);
 
   return (
     <div className="card" style={{ marginTop: 16 }}>

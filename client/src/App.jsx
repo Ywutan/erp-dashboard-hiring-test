@@ -1,4 +1,4 @@
-import React from "react";
+import { useState } from "react";
 import { api, setToken, clearToken } from "./api.js";
 import DebugPanel from "./component/DebugPanel.jsx";
 import { LoginCard } from "./component/LoginCard.jsx";
@@ -12,10 +12,10 @@ function todayISO() {
 }
 
 export default function App() {
-  const [token, setTokenState] = React.useState(null);
+  const [token, setTokenState] = useState(null);
 
-  const [banner, setBanner] = React.useState(null); // { type: 'ok'|'err', text }
-  const [loading, setLoading] = React.useState(false);
+  const [banner, setBanner] = useState(null); // { type: 'ok'|'err', text }
+  const [loading, setLoading] = useState(false);
 
   // Auth
   async function handleLogin(username, password) {
