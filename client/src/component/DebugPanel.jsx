@@ -1,5 +1,5 @@
 import React from "react";
-import { getLastDebug, subscribeDebug } from "./api.js";
+import { getLastDebug, subscribeDebug } from "../api.js";
 
 export default function DebugPanel() {
   const [open, setOpen] = React.useState(false);
